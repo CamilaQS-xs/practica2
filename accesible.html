@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accesible | Ciudad en Movimiento</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="accesible">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Inicio Ciudad en Movimiento">
+        <span class="brand-logo" aria-hidden="true">CM</span>
+        <span class="brand-name">Ciudad en Movimiento</span>
+      </a>
+
+      <nav class="segment-nav" aria-label="Segmentos de usuario">
+        <a href="index.html" class="segment-tab">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Viajeros</span>
+        </a>
+        <a href="accesible.html" class="segment-tab" aria-current="page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 12h6l1 7M9 12l-1 7M12 8v4"/></svg>
+          <span>Accesible</span>
+        </a>
+        <a href="alternativas.html" class="segment-tab">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>
+          <span>Alternativas</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container banner-inner">
+      <div>
+        <span class="status-chip">Accesibilidad verificada · Lectura clara activa</span>
+        <h1>Viajes sin barreras, paso a paso</h1>
+        <p class="banner-subtitle">Consulta ascensores operativos, rutas sin escaleras y explicaciones sencillas.</p>
+      </div>
+
+      <!-- Barra de ajustes persistente -->
+      <div class="a11y-toolbar" role="region" aria-label="Ajustes de lectura y contraste">
+        <button type="button" id="btn-font-dec" class="btn btn-outline" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" id="btn-font-inc" class="btn btn-outline" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" id="btn-contrast" class="btn btn-outline" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="btn-read-page" class="btn btn-secondary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span>Leer en voz alta</span>
+        </button>
+      </div>
+      <p id="estado-a11y" class="live-feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <nav class="sticky-chips" aria-label="Secciones de esta página">
+    <div class="container chips-track">
+      <a href="#sec-planificar" class="chip-link">Planificar</a>
+      <a href="#sec-accesibilidad" class="chip-link">Accesibilidad</a>
+      <a href="#sec-ayuda" class="chip-link">Ayuda</a>
+      <a href="#sec-perfil-acc" class="chip-link">Perfil</a>
+    </div>
+  </nav>
+
+  <main id="contenido-principal" class="container main-content">
+    <!-- Paso 1 de 3 -->
+    <section id="sec-planificar" class="content-section" aria-labelledby="titulo-paso-1">
+      <h2 id="titulo-paso-1">Paso 1 de 3: Planifica tu viaje</h2>
+
+      <form id="form-planificar-acc" class="card" novalidate>
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="acc-origen">Estación o paradero de origen</label>
+            <input type="text" id="acc-origen" class="form-control" placeholder="Ej. Estación Jardines" required>
+          </div>
+          <div class="field-group">
+            <label for="acc-destino">Estación o paradero de destino</label>
+            <input type="text" id="acc-destino" class="form-control" placeholder="Ej. Hospital Central" required>
+          </div>
+        </div>
+
+        <fieldset class="filter-fieldset">
+          <legend>Filtra estaciones según tus necesidades</legend>
+          <div class="checkbox-row">
+            <label class="check-pill">
+              <input type="checkbox" class="filtro-acc" value="sin-escaleras">
+              <span>Sin escaleras</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" class="filtro-acc" value="con-ascensor">
+              <span>Con ascensor operativo</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" class="filtro-acc" value="con-asientos">
+              <span>Con asientos en andén</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p id="error-form-acc" class="error-message" role="alert" aria-live="assertive"></p>
+
+        <div class="card-actions">
+          <button type="submit" id="btn-continuar-paso2" class="btn btn-primary">
+            <span>Continuar al paso 2</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+        <p id="confirmacion-paso1" class="live-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Tabla de estaciones y glosario -->
+    <section id="sec-accesibilidad" class="content-section" aria-labelledby="titulo-tabla-estaciones">
+      <div class="section-head">
+        <h2 id="titulo-tabla-estaciones">Estado de estaciones en tiempo real</h2>
+        <span id="contador-estaciones" class="status-chip">Mostrando 4 estaciones</span>
+      </div>
+
+      <div class="card">
+        <div class="alert-inline">
+          <p><strong>Aviso de desnivel:</strong> En Estación Plaza existe una rampa con pendiente del 8% en el acceso Norte.</p>
+          <button type="button" class="btn-link" aria-expanded="false" aria-controls="glosario-desnivel">
+            ¿Qué significa?
+          </button>
+        </div>
+        <div id="glosario-desnivel" class="disclosure-panel" hidden>
+          <p><strong>Glosario sencillo:</strong> Un desnivel o pendiente del 8% significa que el piso sube 8 centímetros por cada metro avanzado. Es apto para sillas de ruedas con impulso propio o asistencia, pero puede requerir descanso si usas bastón.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="tabla-estaciones">
+            <caption class="sr-only">Estado de ascensores, escaleras y asientos por estación</caption>
+            <thead>
+              <tr>
+                <th scope="col">Estación</th>
+                <th scope="col">Ascensor</th>
+                <th scope="col">Escalera / Rampa</th>
+                <th scope="col">Asientos</th>
+                <th scope="col">Actualizado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-sin-escaleras="true" data-con-ascensor="true" data-con-asientos="true">
+                <td><strong>Estación Jardines</strong></td>
+                <td>Operativo (Nivel calle a andén)</td>
+                <td>Sin escaleras (Acceso a nivel)</td>
+                <td>Sí, 12 bancas</td>
+                <td>Hace 3 min</td>
+              </tr>
+              <tr data-sin-escaleras="false" data-con-ascensor="true" data-con-asientos="true">
+                <td><strong>Estación Plaza</strong></td>
+                <td>Operativo (Salida Sur)</td>
+                <td>Rampa 8% y escalera fija</td>
+                <td>Sí, 8 bancas</td>
+                <td>Hace 5 min</td>
+              </tr>
+              <tr data-sin-escaleras="true" data-con-ascensor="false" data-con-asientos="true">
+                <td><strong>Paradero Alameda</strong></td>
+                <td>No requiere (A nivel de vereda)</td>
+                <td>Sin escaleras (Rampa baja)</td>
+                <td>Sí, 6 bancas</td>
+                <td>Hace 2 min</td>
+              </tr>
+              <tr data-sin-escaleras="false" data-con-ascensor="false" data-con-asientos="false">
+                <td><strong>Estación Mirador</strong></td>
+                <td>En mantenimiento hasta 8:00 pm</td>
+                <td>Solo escalera fija (24 peldaños)</td>
+                <td>Sin asientos disponibles</td>
+                <td>Hace 1 min</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque Asistente que explica -->
+    <section id="sec-ayuda" class="content-section" aria-labelledby="titulo-asistente">
+      <div class="section-head">
+        <h2 id="titulo-asistente">Asistente que explica</h2>
+        <div class="ai-badges">
+          <span class="badge-ai">Sugerido por IA</span>
+          <span class="badge-sim">Simulación, sin datos reales</span>
+        </div>
+      </div>
+
+      <article class="card" id="tarjeta-asistente-ia">
+        <p id="texto-asistente-simple">
+          <strong>Resumen en lenguaje claro:</strong> Para ir de Estación Jardines a Hospital Central sin usar escaleras, toma el Metro L1 en el acceso con ascensor. Al bajar en Paradero Alameda saldrás directo a la vereda plana.
+        </p>
+
+        <button type="button" class="btn-link" aria-expanded="false" aria-controls="explicacion-ia-acc">
+          ¿Por qué se redactó así?
+        </button>
+        <div id="explicacion-ia-acc" class="disclosure-panel ai-explanation" hidden>
+          <p>El asistente traduce avisos técnicos ferroviarios a frases cortas con verbos directos para reducir carga cognitiva y evitar confusiones en transbordos.</p>
+        </div>
+
+        <div id="texto-original-panel" class="disclosure-panel" hidden>
+          <p><strong>Aviso técnico original:</strong> «BOLETÍN OPERATIVO #412: Interrupción temporal de elevador hidráulico E-02 en nodo Mirador. Se recomienda transbordo intermodal en eje Alameda con cota 0.00 m respecto a calzada.»</p>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" id="btn-ver-original" class="btn btn-outline" aria-expanded="false" aria-controls="texto-original-panel">
+            Ver texto original
+          </button>
+          <button type="button" id="btn-escuchar-asistente" class="btn btn-secondary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>Escuchar</span>
+          </button>
+          <button type="button" id="btn-no-sirve" class="btn btn-outline">No me sirve</button>
+          <button type="button" id="btn-deshacer-asistente" class="btn btn-outline" hidden>Deshacer</button>
+        </div>
+        <p id="feedback-asistente" class="live-feedback" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <!-- Perfil -->
+    <section id="sec-perfil-acc" class="content-section" aria-labelledby="titulo-perfil-acc">
+      <h2 id="titulo-perfil-acc">Perfil de accesibilidad guardado</h2>
+      <article class="card">
+        <p><strong>Preferencias activas:</strong> Evitar escaleras fijas, priorizar avisos sonoros y mantener tus ajustes visuales entre páginas.</p>
+        <p><strong>Asistencia en estación:</strong> Puedes solicitar acompañamiento gratuito del personal 15 minutos antes de llegar.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ciudad en Movimiento · Movilidad accesible e inclusiva para todas las personas.</p>
+    </div>
+  </footer>
+</body>
+</html>
