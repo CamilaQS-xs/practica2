@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alternativas y Privacidad | Ciudad en Movimiento</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="alternativas">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Inicio Ciudad en Movimiento">
+        <span class="brand-logo" aria-hidden="true">CM</span>
+        <span class="brand-name">Ciudad en Movimiento</span>
+      </a>
+
+      <nav class="segment-nav" aria-label="Segmentos de usuario">
+        <a href="index.html" class="segment-tab">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Viajeros</span>
+        </a>
+        <a href="accesible.html" class="segment-tab">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 12h6l1 7M9 12l-1 7M12 8v4"/></svg>
+          <span>Accesible</span>
+        </a>
+        <a href="alternativas.html" class="segment-tab" aria-current="page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>
+          <span>Alternativas</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container banner-inner">
+      <div>
+        <span class="status-chip">Sin rastreo continuo · Control total de datos</span>
+        <h1>Elige tu ruta con criterios claros</h1>
+        <p class="banner-subtitle">Compara costo, esfuerzo físico y seguridad nocturna sin ceder tu ubicación permanente.</p>
+      </div>
+
+      <!-- Control de privacidad en cabecera -->
+      <div class="privacy-bar" role="region" aria-label="Control de ubicación">
+        <div class="privacy-status">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <strong id="estado-ubicacion-texto">Ubicación: apagada</strong>
+        </div>
+        <div class="privacy-actions">
+          <button type="button" id="btn-compartir-ubicacion" class="btn btn-secondary">Compartir solo ahora</button>
+          <button type="button" class="btn-link" aria-expanded="false" aria-controls="panel-quien-la-ve">
+            ¿Quién la ve?
+          </button>
+        </div>
+      </div>
+
+      <div id="panel-quien-la-ve" class="disclosure-panel" hidden>
+        <p><strong>Transparencia de datos:</strong> Tu coordenada puntual se usa únicamente en tu navegador para calcular la distancia al paradero más cercano. No se guarda historial ni se comparte con empresas de transporte o terceros.</p>
+      </div>
+      <p id="feedback-ubicacion" class="live-feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <nav class="sticky-chips" aria-label="Secciones de esta página">
+    <div class="container chips-track">
+      <a href="#sec-rutas-alt" class="chip-link">Rutas</a>
+      <a href="#sec-comparar" class="chip-link">Comparar</a>
+      <a href="#sec-seguridad" class="chip-link">Seguridad</a>
+      <a href="#sec-privacidad" class="chip-link">Privacidad</a>
+    </div>
+  </nav>
+
+  <main id="contenido-principal" class="container main-content">
+    <!-- Criterios editables -->
+    <section id="sec-rutas-alt" class="content-section" aria-labelledby="titulo-criterios">
+      <h2 id="titulo-criterios">Ajusta tus prioridades de viaje</h2>
+      <div class="card">
+        <div class="criteria-grid">
+          <div class="field-group">
+            <label for="crit-precio">Prioridad de precio económico</label>
+            <select id="crit-precio" class="form-control criterio-select">
+              <option value="alta">Alta (ahorrar al máximo)</option>
+              <option value="media" selected>Media (equilibrado)</option>
+              <option value="baja">Baja (no es prioridad)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="crit-esfuerzo">Esfuerzo físico máximo</label>
+            <select id="crit-esfuerzo" class="form-control criterio-select">
+              <option value="bajo" selected>Bajo (caminar menos de 400 m)</option>
+              <option value="medio">Medio (hasta 1 km)</option>
+              <option value="alto">Alto (incluye bicicleta o subida)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="crit-seguridad">Nivel de seguridad e iluminación</label>
+            <select id="crit-seguridad" class="form-control criterio-select">
+              <option value="alta" selected>Alta (solo calles iluminadas y concurridas)</option>
+              <option value="media">Media (acepta tramos residenciales)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla comparativa y tarjeta IA -->
+    <section id="sec-comparar" class="content-section" aria-labelledby="titulo-comparativa">
+      <h2 id="titulo-comparativa">Comparativa de rutas alternativas</h2>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table class="data-table" id="tabla-comparativa">
+            <caption class="sr-only">Comparación de costo, esfuerzo, tiempo y seguridad por ruta</caption>
+            <thead>
+              <tr>
+                <th scope="col">Elegir</th>
+                <th scope="col">Ruta multimodal</th>
+                <th scope="col">Costo total</th>
+                <th scope="col">Esfuerzo físico</th>
+                <th scope="col">Tiempo</th>
+                <th scope="col">Seguridad e iluminación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-ruta-id="corredor-iluminado">
+                <td>
+                  <input type="radio" name="ruta-elegida" id="radio-ruta-1" value="Corredor Azul + Metro L1" checked>
+                  <label for="radio-ruta-1" class="sr-only">Seleccionar Corredor Azul + Metro L1</label>
+                </td>
+                <td><strong>Corredor Azul + Metro L1</strong></td>
+                <td>S/ 4.20</td>
+                <td>Bajo (250 m planos)</td>
+                <td>34 min</td>
+                <td>Alta: Av. iluminada y paraderos vigilados</td>
+              </tr>
+              <tr data-ruta-id="bici-bus">
+                <td>
+                  <input type="radio" name="ruta-elegida" id="radio-ruta-2" value="Bici compartida + Bus 18">
+                  <label for="radio-ruta-2" class="sr-only">Seleccionar Bici compartida + Bus 18</label>
+                </td>
+                <td><strong>Bici compartida + Bus 18</strong></td>
+                <td>S/ 2.50</td>
+                <td>Alto (2.4 km pedaleo)</td>
+                <td>29 min</td>
+                <td>Media: 400 m con poca luz junto al parque</td>
+              </tr>
+              <tr data-ruta-id="alimentador-economico">
+                <td>
+                  <input type="radio" name="ruta-elegida" id="radio-ruta-3" value="Alimentador Sur + Caminata">
+                  <label for="radio-ruta-3" class="sr-only">Seleccionar Alimentador Sur + Caminata</label>
+                </td>
+                <td><strong>Alimentador Sur + Caminata</strong></td>
+                <td>S/ 2.00</td>
+                <td>Medio (850 m caminata)</td>
+                <td>42 min</td>
+                <td>Alta: Ruta comercial con tránsito peatonal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" id="btn-elegir-comparada" class="btn btn-primary">
+            <span>Comparar y elegir ruta</span>
+          </button>
+        </div>
+        <p id="feedback-comparativa" class="live-feedback" aria-live="polite"></p>
+      </div>
+
+      <!-- Sugerencia de IA -->
+      <article class="card ai-card" id="tarjeta-sugerencia-alt">
+        <div class="section-head">
+          <h3>¿Por qué te sugerimos esta?</h3>
+          <div class="ai-badges">
+            <span class="badge-ai">Sugerido por IA</span>
+            <span class="badge-sim">Simulación, sin datos reales</span>
+          </div>
+        </div>
+
+        <p id="texto-sugerencia-ia">
+          <strong>Recomendación actual: Corredor Azul + Metro L1.</strong> Cumple con tu filtro de seguridad alta e iluminación continua, manteniendo el esfuerzo físico en nivel bajo (solo 250 metros planos).
+        </p>
+
+        <button type="button" class="btn-link" aria-expanded="false" aria-controls="detalle-calculo-ia">
+          ¿Por qué? Ver cálculo de criterios
+        </button>
+        <div id="detalle-calculo-ia" class="disclosure-panel ai-explanation" hidden>
+          <p id="texto-calculo-ia">El algoritmo asignó mayor peso a «Seguridad alta» y «Esfuerzo bajo», descartando la ruta en bicicleta porque cruza un tramo de 400 m con luminarias reportadas en mantenimiento.</p>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" id="btn-aceptar-sugerencia-alt" class="btn btn-secondary">Aceptar sugerencia</button>
+          <button type="button" id="btn-editar-criterios-focus" class="btn btn-outline">Editar criterios</button>
+          <button type="button" id="btn-descartar-sugerencia" class="btn btn-outline">Descartar</button>
+          <button type="button" id="btn-deshacer-sugerencia" class="btn btn-outline" hidden>Deshacer</button>
+        </div>
+        <p id="feedback-ia-alt" class="live-feedback" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <!-- Detalle tramo poca luz -->
+    <section id="sec-seguridad" class="content-section" aria-labelledby="titulo-seguridad">
+      <h2 id="titulo-seguridad">Detalle del tramo con poca luz</h2>
+      <article class="card">
+        <h3>Tramo: Ciclovía Parque Oeste (entre Calle 4 y Av. Río)</h3>
+        <p><strong>Estado reportado:</strong> 3 postes de alumbrado público sin servicio desde ayer a las 9:00 pm. Visibilidad reducida en 400 metros.</p>
+        <p><strong>Alternativa segura:</strong> Desviar dos cuadras por Av. Comercio, que cuenta con iluminación LED continua y paradero con cámara municipal.</p>
+      </article>
+    </section>
+
+    <!-- Privacidad -->
+    <section id="sec-privacidad" class="content-section" aria-labelledby="titulo-privacidad">
+      <h2 id="titulo-privacidad">Compromiso de privacidad</h2>
+      <article class="card">
+        <p><strong>Cero seguimiento en segundo plano:</strong> Ciudad en Movimiento funciona por defecto sin GPS. Cuando pulsas «Compartir solo ahora», la consulta ocurre una sola vez y se borra al cerrar o apagar el botón.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ciudad en Movimiento · Planificación transparente y respetuosa con tu privacidad.</p>
+    </div>
+  </footer>
+</body>
+</html>
