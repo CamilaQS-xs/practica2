@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viajeros | Ciudad en Movimiento</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="viajeros">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Inicio Ciudad en Movimiento">
+        <span class="brand-logo" aria-hidden="true">CM</span>
+        <span class="brand-name">Ciudad en Movimiento</span>
+      </a>
+
+      <nav class="segment-nav" aria-label="Segmentos de usuario">
+        <a href="index.html" class="segment-tab" aria-current="page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Viajeros</span>
+        </a>
+        <a href="accesible.html" class="segment-tab">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M9 12h6l1 7M9 12l-1 7M12 8v4"/></svg>
+          <span>Accesible</span>
+        </a>
+        <a href="alternativas.html" class="segment-tab">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>
+          <span>Alternativas</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container banner-inner">
+      <div>
+        <span class="status-chip">En hora punta · Red operativa al 94%</span>
+        <h1>Hola, Luis. ¿A dónde vas?</h1>
+        <p class="banner-subtitle">Horarios integrados y alertas en vivo para tu viaje diario.</p>
+      </div>
+      <div class="destination-bar">
+        <label for="destino-viajero" class="sr-only">Elige tu destino</label>
+        <select id="destino-viajero" class="form-control">
+          <option value="centro">Estación Central (Trabajo)</option>
+          <option value="universidad">Campus Norte (Universidad)</option>
+          <option value="parque">Terminal Parque Sur</option>
+        </select>
+        <button type="button" id="btn-dictar" class="btn btn-secondary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/></svg>
+          <span>Dictar</span>
+        </button>
+      </div>
+      <p id="estado-dictado" class="live-feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <nav class="sticky-chips" aria-label="Secciones de esta página">
+    <div class="container chips-track">
+      <a href="#sec-en-ruta" class="chip-link">En ruta</a>
+      <a href="#sec-alertas" class="chip-link">Alertas</a>
+      <a href="#sec-reservas" class="chip-link">Reservas</a>
+      <a href="#sec-perfil" class="chip-link">Perfil</a>
+    </div>
+  </nav>
+
+  <main id="contenido-principal" class="container main-content">
+    <!-- BLOQUE A: Tu mejor ruta ahora -->
+    <section id="sec-en-ruta" class="content-section" aria-labelledby="titulo-bloque-a">
+      <div class="section-head">
+        <h2 id="titulo-bloque-a">Tu mejor ruta ahora</h2>
+        <div class="ai-badges">
+          <span class="badge-ai">Sugerido por IA</span>
+          <span class="badge-sim">Simulación, sin datos reales</span>
+        </div>
+      </div>
+
+      <article class="card card-featured" id="tarjeta-ruta-principal">
+        <div class="card-header-row">
+          <div>
+            <span class="tag-pill">Opción recomendada · S/ 4.50</span>
+            <h3 id="ruta-titulo">Bus 12 + Metro L1</h3>
+          </div>
+          <div class="time-summary">
+            <strong id="ruta-salida">Sale en 4 min</strong>
+            <span id="ruta-llegada">Llega 6:45 pm</span>
+          </div>
+        </div>
+
+        <p class="route-meta" id="ruta-transbordos">1 transbordo en Estación Plaza · Duración total: 32 min · Ocupación media</p>
+
+        <div class="disclosure-group">
+          <button type="button" class="btn-link" aria-expanded="false" aria-controls="detalle-ruta-1">
+            Ver detalle del recorrido
+          </button>
+          <div id="detalle-ruta-1" class="disclosure-panel" hidden>
+            <ol class="step-list">
+              <li><strong>6:13 pm:</strong> Aborda Bus 12 en Paradero Los Álamos (Andén B).</li>
+              <li><strong>6:26 pm:</strong> Desciende en Estación Plaza y camina 2 min al nivel subterráneo.</li>
+              <li><strong>6:30 pm:</strong> Toma Metro L1 dirección Sur hasta Estación Central.</li>
+            </ol>
+          </div>
+
+          <button type="button" class="btn-link" aria-expanded="false" aria-controls="motivo-ia-ruta">
+            ¿Por qué esta ruta?
+          </button>
+          <div id="motivo-ia-ruta" class="disclosure-panel ai-explanation" hidden>
+            <p><strong>Explicación del sistema:</strong> Evita el tráfico denso de Av. Principal combinando el carril exclusivo del Bus 12 con la frecuencia cada 3 minutos del Metro L1. Ahorra 14 minutos frente a tu ruta habitual.</p>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" id="btn-iniciar-ruta" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Iniciar ruta</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-elegir-manual" data-ruta="Bus 12 + Metro L1">
+            Usar modo manual
+          </button>
+        </div>
+        <p id="feedback-inicio-ruta" class="live-feedback" aria-live="polite"></p>
+      </article>
+
+      <h3 class="subsection-title">Opciones secundarias</h3>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-header-row">
+            <h4>Expreso 204 Directo</h4>
+            <span>S/ 3.00</span>
+          </div>
+          <p>Sale en 9 min · Llega 7:02 pm · 0 transbordos (tráfico lento en centro).</p>
+          <button type="button" class="btn btn-secondary btn-elegir-manual" data-ruta="Expreso 204 Directo">
+            Elegir esta ruta
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="card-header-row">
+            <h4>Bici pública + Tranvía T2</h4>
+            <span>S/ 3.80</span>
+          </div>
+          <p>Sale ahora · Llega 6:48 pm · 1 transbordo · Ciclovía segregada.</p>
+          <button type="button" class="btn btn-secondary btn-elegir-manual" data-ruta="Bici pública + Tranvía T2">
+            Elegir esta ruta
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE B: Alerta en tu trayecto -->
+    <section id="sec-alertas" class="content-section" aria-labelledby="titulo-bloque-b">
+      <div class="section-head">
+        <h2 id="titulo-bloque-b">Alerta en tu trayecto</h2>
+        <div class="ai-badges">
+          <span class="badge-ai">Sugerido por IA</span>
+          <span class="badge-sim">Simulación, sin datos reales</span>
+        </div>
+      </div>
+
+      <article class="card alert-card" id="caja-alerta">
+        <div class="alert-header">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <h3>Corte vial en Av. República · Retraso estimado de 10 min</h3>
+            <p id="alerta-descripcion">Obras municipales desvían el Bus 12 por Calle Olivos. La IA propone tomar Línea Verde desde Paradero Norte para mantener tu hora de llegada.</p>
+          </div>
+        </div>
+
+        <button type="button" class="btn-link" aria-expanded="false" aria-controls="motivo-alerta-ia">
+          ¿Por qué se sugiere este desvío?
+        </button>
+        <div id="motivo-alerta-ia" class="disclosure-panel ai-explanation" hidden>
+          <p>Tres unidades del Bus 12 reportan demora acumulada en el cruce de Av. República. El desvío por Línea Verde tiene paso libre y cubre el mismo tramo tarifario sin cobro extra.</p>
+        </div>
+
+        <div class="card-actions" id="controles-alerta">
+          <button type="button" id="btn-aceptar-alt" class="btn btn-secondary">Aceptar alternativa</button>
+          <button type="button" id="btn-modificar-alt" class="btn btn-outline">Modificar</button>
+          <button type="button" id="btn-mantener-ruta" class="btn btn-outline">Mantener mi ruta</button>
+          <button type="button" id="btn-deshacer-alerta" class="btn btn-outline" hidden>Deshacer decisión</button>
+        </div>
+
+        <div id="panel-modificar-manual" class="manual-box" hidden>
+          <label for="select-desvio-manual">Elige un desvío manual:</label>
+          <div class="inline-form">
+            <select id="select-desvio-manual" class="form-control">
+              <option value="Línea Verde (sin costo extra)">Línea Verde (sin costo extra)</option>
+              <option value="Caminata 6 min hasta Metro L1">Caminata 6 min hasta Metro L1</option>
+            </select>
+            <button type="button" id="btn-confirmar-manual" class="btn btn-secondary">Confirmar elección</button>
+          </div>
+        </div>
+
+        <p id="estado-alerta-live" class="live-feedback" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <!-- Estado de reserva -->
+    <section id="sec-reservas" class="content-section" aria-labelledby="titulo-reservas">
+      <h2 id="titulo-reservas">Estado de reserva y pase</h2>
+      <article class="card reservation-card">
+        <div class="card-header-row">
+          <div>
+            <span class="status-badge" id="badge-reserva">Reserva confirmada</span>
+            <h3>Pase integrado #CM-8492</h3>
+            <p id="detalle-reserva-ruta">Tramo: Paradero Los Álamos → Estación Central</p>
+          </div>
+          <div class="balance-box">
+            <span>Saldo disponible</span>
+            <strong id="saldo-usuario">S/ 24.50</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Perfil rápido -->
+    <section id="sec-perfil" class="content-section" aria-labelledby="titulo-perfil-viajero">
+      <h2 id="titulo-perfil-viajero">Preferencias de Luis</h2>
+      <article class="card">
+        <p><strong>Tarjeta vinculada:</strong> Tarjeta Ciudad **** 3910 · Recarga automática desactivada.</p>
+        <p><strong>Confirmaciones:</strong> Ningún cambio de ruta o cobro se ejecuta sin tu confirmación explícita.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ciudad en Movimiento · Plataforma educativa de movilidad urbana integrada.</p>
+    </div>
+  </footer>
+</body>
+</html>
